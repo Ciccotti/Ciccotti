@@ -30,8 +30,8 @@ def build(layout="wide", seed=91):
     clip = Clip(st, C)
 
     # the strip: frames -2..14 so the picture is whole for the entire travel
-    strip = '<path fill="%s" opacity="%s" d="%s"/>' % (PAL["ink"], SHADOW_OP, path_d(rect(-300, SY + 7, 1900, SH)))
-    strip += '<path fill="%s" d="%s"/>' % (PAL["ink"], path_d(rect(-300, SY, 1900, SH)))
+    strip = '<path fill="%s" opacity="%s" d="%s"/>' % (PAL["ink"], SHADOW_OP, path_d(rect(-400, SY + 7, 3400, SH)))
+    strip += '<path fill="%s" d="%s"/>' % (PAL["ink"], path_d(rect(-400, SY, 3400, SH)))
     holes, wins, balls = "", "", ""
     for i in range(-3, 28):
         x = i * FW + (W / 2 - FW / 2) % FW
