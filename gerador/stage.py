@@ -1,17 +1,70 @@
-"""Shared stage: palette, type, and the SVG document builder used by every asset."""
+"""Shared stage: themes, type, and the SVG document builder used by every asset.
+
+Every asset is drawn on a transparent background so it takes the colour of the
+GitHub page, and is generated twice: once for the dark theme, once for the light one.
+"""
 import pathlib
 import random
 
 from cutlib import *
 
-PAL = {
-    "field": "#4A3FB6",   # violet construction paper — the set
-    "deep": "#3D3399",    # the same paper in shade
-    "paper": "#F6F1E7",   # white card
-    "gold": "#FFC233",    # marigold card
-    "tomato": "#FF5C49",  # red card
-    "ink": "#15121E",     # black card / shadows
+THEMES = {
+    # for GitHub's dark themes: paper pieces are light, the page shows through as "ink"
+    "escuro": {
+        "text": "#F6F1E7",      # hand-cut lettering laid straight on the page
+        "paper": "#F6F1E7",     # white card
+        "plate": "#F6F1E7",     # strips and tags with words cut out of them
+        "under": "#12141C",     # what shows through those cut-out words
+        "gold": "#FFC233",
+        "tomato": "#FF5C49",
+        "ink": "#15121E",       # marks drawn on cards
+        "struct": "#5D51D8",    # machines, frames, bodies
+        "struct2": "#4338B4",   # the same card, in shade
+        "block": "#5D51D8",     # coloured blocks inside cards
+        "block2": "#9D94F2",
+        "deep": "#171B2C",      # backdrops, barely off the page colour
+        "screen": "#12151F",
+        "muted": "#8B949E",     # captions
+        "line": "#30363D",      # the frame around each card
+        "eye": "#F6F1E7",
+        "shadow": "#000000",
+        "shadow_op": 0.5,
+        "outline": None,
+    },
+    # for GitHub's light themes: lettering is dark, white cards get a hairline
+    "claro": {
+        "text": "#1F2328",
+        "paper": "#FEFEFD",
+        "plate": "#4A3FB6",
+        "under": "#FFFFFF",
+        "gold": "#FFC233",
+        "tomato": "#FF5C49",
+        "ink": "#1F2328",
+        "struct": "#4A3FB6",
+        "struct2": "#3A3096",
+        "block": "#4A3FB6",
+        "block2": "#A49CF0",
+        "deep": "#ECEAFB",
+        "screen": "#E6E3FA",
+        "muted": "#59636E",
+        "line": "#D1D9E0",
+        "eye": "#FFFFFF",
+        "shadow": "#1F2328",
+        "shadow_op": 0.16,
+        "outline": "#C4CBD4",
+    },
 }
+
+PAL = dict(THEMES["escuro"])
+THEME = ["escuro"]
+
+
+def use_theme(name):
+    """Switch the palette in place (modules hold a reference to PAL)."""
+    PAL.clear()
+    PAL.update(THEMES[name])
+    THEME[0] = name
+
 
 _ARCHIVO = str(pathlib.Path(__file__).parent / "node_modules/@fontsource-variable/archivo/files/archivo-latin-standard-normal.woff2")
 _fonts = {}
@@ -25,7 +78,10 @@ def font(wght, wdth):
 
 
 SHADOW = (5.0, 7.0)   # where the lamp throws the shadow
-SHADOW_OP = 0.30
+
+
+def shadow_svg(shapes, off=None, cls=""):
+    return '<path%s fill="%s" opacity="%s" d="%s"/>' % (cls, PAL["shadow"], PAL["shadow_op"], path_d(translate(shapes, *(off or SHADOW))))
 
 
 class Stage:
@@ -81,7 +137,12 @@ class Stage:
         )
         style = "<style>%s%s</style>" % (base, "".join(self.css))
         defs = "<defs>%s</defs>" % "".join(self.defs) if self.defs else ""
-        return head + meta + style + defs + "".join(self.body) + "</svg>"
+        out = head + meta + style + defs + "".join(self.body) + "</svg>"
+        if PAL["outline"]:
+            # white cards on a white page need a hairline to exist at all
+            out = out.replace('fill="%s"' % PAL["paper"],
+                              'fill="#FFFFFF" stroke="%s" stroke-width="1.4" stroke-linejoin="round"' % PAL["outline"])
+        return out
 
 
 class Still:
@@ -96,9 +157,21 @@ class Still:
         self.name = name
         self.items = []
 
-    def add(self, shape, fill, shadow=True, jit=0.35, shift=0.5, turn=0.22, intro=None, intro_kind=0, about=None, extra="", soff=None):
+    def add(self, shape, fill, shadow=True, jit=0.35, shift=0.5, turn=0.22, intro=None, intro_kind=0, about=None, extra="", soff=None, sync=None):
+        """sync: pieces sharing a key are nudged together (a tag and what lies under it)."""
         self.items.append(dict(shape=shape, fill=fill, shadow=shadow, jit=jit, shift=shift, turn=turn,
-                               intro=intro, kind=intro_kind, about=about, extra=extra, soff=soff))
+                               intro=intro, kind=intro_kind, about=about, extra=extra, soff=soff, sync=sync))
+
+    def plate(self, shape, letters, kind="plate", about=None, **kw):
+        """A strip or tag with its words cut out of it; an underlay shows through."""
+        key = "plate%d" % len(self.items)
+        about = about or center(shape)
+        fill = PAL["plate"] if kind == "plate" else PAL[kind]
+        under = PAL["under"] if kind == "plate" else PAL["ink"]
+        base = dict(kw)
+        base.pop("jit", None)
+        self.add(shape, under, shadow=False, jit=0, sync=key, about=about, **base)
+        self.add(shape + letters, fill, extra=' fill-rule="evenodd"', sync=key, about=about, **kw)
 
     def emit(self):
         st = self.st
@@ -115,21 +188,24 @@ class Still:
                 rows[(k + 1) * hold] = "visibility:hidden"
             nm = st.steps_multi("%s%d" % (self.name, k), total, rows)
             st.rule(".%s%d{animation:%s %s infinite}" % (self.name, k, nm, seconds(total)))
-            rng = random.Random(st.rng.random())
+            seed = st.rng.random()
+            rng = random.Random(seed)
             shadows, bodies = [], []
-            for it in self.items:
+            for i, it in enumerate(self.items):
                 sh = it["shape"]
                 if it["jit"]:
                     sh = jitter(sh, it["jit"], rng)
-                sh = nudge(sh, rng, it["shift"], it["turn"], it["about"])
+                nr = random.Random("%r/%s" % (seed, it["sync"])) if it["sync"] else rng
+                sh = nudge(sh, nr, it["shift"], it["turn"], it["about"])
                 cls = ""
                 if it["intro"] is not None:
                     cls = ' class="in in%d" style="animation-delay:%s"' % (it["kind"], seconds(it["intro"]))
                 if it["shadow"]:
                     shadows.append('<path%s d="%s"/>' % (cls, path_d(translate(sh, *(it["soff"] or SHADOW)))))
-                bodies.append('<path%s fill="%s"%s d="%s"/>' % (cls, it["fill"], it["extra"], path_d(sh)))
+                bodies.append('<path%s fill="%s"%s d="%s"/>' % (cls, PAL.get(it["fill"], it["fill"]), it["extra"], path_d(sh)))
             g = '<g class="%s %s%d">' % (self.name, self.name, k)
-            g += '<g fill="%s" opacity="%s">%s</g>' % (PAL["ink"], SHADOW_OP, "".join(shadows))
+            if shadows:
+                g += '<g fill="%s" opacity="%s">%s</g>' % (PAL["shadow"], PAL["shadow_op"], "".join(shadows))
             g += "".join(bodies) + "</g>"
             out.append(g)
         return "".join(out)
@@ -178,37 +254,6 @@ def thick(pts, w):
         left.append((pts[i][0] + nx * w / 2 * k, pts[i][1] + ny * w / 2 * k))
         right.append((pts[i][0] - nx * w / 2 * k, pts[i][1] - ny * w / 2 * k))
     return [left + right[::-1]]
-
-
-def paper_flecks(st, w, h, tile=260, n=210, seed=3):
-    """Fibres in the card stock: a tiled scatter of tiny light and dark strokes."""
-    r = random.Random(seed)
-    light, dark = [], []
-    for i in range(n):
-        x, y = r.uniform(0, tile), r.uniform(0, tile)
-        a = r.uniform(0, math.pi)
-        L = r.uniform(1.5, 5.5)
-        dx, dy = math.cos(a) * L, math.sin(a) * L
-        seg = "M%.1f %.1fl%.1f %.1f" % (x, y, dx, dy)
-        (light if i % 2 else dark).append(seg)
-    st.defs.append(
-        '<pattern id="flk" width="%d" height="%d" patternUnits="userSpaceOnUse">'
-        '<path d="%s" stroke="#fff" stroke-width=".9" opacity=".10" fill="none"/>'
-        '<path d="%s" stroke="#15121E" stroke-width=".9" opacity=".09" fill="none"/></pattern>'
-        % (tile, tile, "".join(light), "".join(dark)))
-    return '<rect width="%d" height="%d" fill="url(#flk)"/>' % (w, h)
-
-
-def exposure_flicker(st, w, h, seed=4):
-    """Every exposure is lit a hair differently — the tell-tale flicker of stop motion."""
-    r = random.Random(seed)
-    n = 14
-    rows = {}
-    for t in range(0, n, 2):
-        rows[t] = "%.3f" % r.choice([0, 0.012, 0.022, 0.03, 0.008, 0.018])
-    nm = st.steps("flick", n, rows, prop="opacity")
-    st.rule(".flick{animation:%s %s infinite}" % (nm, seconds(n)))
-    return '<rect class="flick" width="%d" height="%d" fill="#fff" opacity="0"/>' % (w, h)
 
 
 # ----------------------------------------------------------------------------
@@ -294,13 +339,7 @@ class Clip:
             if vrows[0] == "hidden":
                 hidden0 = "visibility:hidden;"
         st.rule(".%s{%sanimation:%s}" % (nm, hidden0, ",".join(anims)))
-        inner = ""
-        if shadow and pieces:
-            so = shadow_off or SHADOW
-            allc = [c for shp, _ in pieces for c in shp]
-            inner += '<path fill="%s" opacity="%s" d="%s"/>' % (PAL["ink"], SHADOW_OP, path_d(translate(allc, *so)))
-        for shp, fill in pieces:
-            inner += '<path fill="%s" d="%s"/>' % (PAL.get(fill, fill), path_d(shp))
+        inner = pieces_svg(pieces, shadow=shadow, shadow_off=shadow_off) if pieces else ""
         g = '<g class="%s%s">%s%s</g>' % (nm, " rm" if rest else "", inner, extra)
         if at != (0, 0):
             g = '<g transform="translate(%s %s)">%s</g>' % (_n1(at[0]), _n1(at[1]), g)
@@ -331,23 +370,22 @@ def pop(t, big=1.13):
 def pieces_svg(pieces, shadow=True, shadow_off=None):
     s = ""
     if shadow:
-        allc = [c for shp, _ in pieces for c in shp]
-        s += '<path fill="%s" opacity="%s" d="%s"/>' % (PAL["ink"], SHADOW_OP, path_d(translate(allc, *(shadow_off or SHADOW))))
+        s += shadow_svg([c for shp, _ in pieces for c in shp], shadow_off)
     for shp, fill in pieces:
         s += '<path fill="%s" d="%s"/>' % (PAL.get(fill, fill), path_d(shp))
     return s
 
 
-def sheet_open(st, w, h, pad=5, fill=None):
-    """Start the violet sheet with its hand-cut edge; everything after is clipped to it."""
-    sh = cut(rect(pad, pad, w - 2 * pad, h - 2 * pad), eps=0.1, wobble=1.3, long_edge=85, rng=st.rng)
-    st.defs.append('<clipPath id="sheet"><path d="%s"/></clipPath>' % path_d(sh))
-    st.add('<g clip-path="url(#sheet)"><rect width="%d" height="%d" fill="%s"/>' % (w, h, fill or PAL["field"]))
+def frame_open(st, w, h, pad=3, radius=18, outline=True):
+    """Every card is a window onto the set: a hairline frame with a hand-cut wobble,
+    nothing behind it but the page. Everything drawn after this is clipped to it."""
+    fr = cut(rrect(pad, pad, w - 2 * pad, h - 2 * pad, radius, 5), eps=0.35, wobble=0.9, long_edge=110, rng=st.rng)
+    st.defs.append('<clipPath id="frame"><path d="%s"/></clipPath>' % path_d(fr))
+    st._frame = fr if outline else None
+    st.add('<g clip-path="url(#frame)">')
 
 
-def sheet_close(st, w, h, flecks=True, flicker=True):
-    if flecks:
-        st.add(paper_flecks(st, w, h))
-    if flicker:
-        st.add(exposure_flicker(st, w, h))
+def frame_close(st):
     st.add("</g>")
+    if st._frame:
+        st.add('<path fill="none" stroke="%s" stroke-width="1.6" stroke-linejoin="round" d="%s"/>' % (PAL["line"], path_d(st._frame)))

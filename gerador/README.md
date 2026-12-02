@@ -1,6 +1,6 @@
 # Gerador das animações
 
-Os SVGs de [`../assets`](../assets) não foram desenhados num editor: saem deste código. Cada arquivo é uma pequena animação em stop motion de papel recortado, feita só com SVG e CSS, sem GIF e sem JavaScript.
+Os SVGs de [`../assets`](../assets) e o [`README.md`](../README.md) do perfil não foram montados à mão: saem deste código. Cada SVG é uma pequena animação em stop motion de papel recortado, feita só com SVG e CSS, sem GIF e sem JavaScript.
 
 ## Como o efeito é construído
 
@@ -8,8 +8,8 @@ Os SVGs de [`../assets`](../assets) não foram desenhados num editor: saem deste
 - **Relógio de 12 poses por segundo.** É o ritmo clássico do stop motion (24 quadros por segundo, uma pose a cada dois quadros). Toda animação usa `step-end`: nada é interpolado. Cada pose é definida no código, e o espaçamento entre elas faz o papel do easing.
 - **Peças paradas são refotografadas.** Num set de verdade, nada fica exatamente no mesmo lugar entre duas fotos. Por isso cada peça parada existe em quatro versões ligeiramente diferentes, que se alternam a cada duas poses.
 - **Peças em movimento são reposicionadas à mão.** Cada ator recebe uma posição por pose, com um pequeno desvio aleatório (e reproduzível: tudo usa sementes fixas).
-- **Luz e papel.** Uma camada varia a exposição em alguns por cento a cada pose, e um padrão de fibras dá textura de cartolina.
-- **Acessibilidade.** Com `prefers-reduced-motion`, as animações param num quadro que faz sentido sozinho.
+- **Fundo do GitHub.** Os cartões têm fundo transparente e saem em duas versões, `-escuro` e `-claro`; o `<picture>` do README escolhe a certa pelo tema de quem está vendo. Os cartões largos têm ainda um formato `-mobile`, usado em telas estreitas.
+- **Acessibilidade.** Com `prefers-reduced-motion`, as animações param num quadro que faz sentido sozinho, e cada imagem leva um texto alternativo com a informação que mostra.
 
 ## Rodando
 
@@ -17,28 +17,40 @@ Os SVGs de [`../assets`](../assets) não foram desenhados num editor: saem deste
 cd gerador
 npm install                       # baixa a fonte Archivo (só para extrair os contornos)
 pip install -r requirements.txt
-python3 build.py                  # regrava todos os SVGs em ../assets
+python3 build.py                  # regrava ../assets e ../README.md
 ```
 
 Para conferir uma animação pose a pose, `frames.py` monta uma folha de contato com o Chrome headless (requer `pip install playwright pillow`):
 
 ```bash
-python3 frames.py ../assets/hero.svg saida 0 48
+python3 frames.py ../assets/hero-escuro.svg saida 0 48
 ```
+
+## Os números
+
+Os cartões de atividade e de linguagens, e os números citados no README, vêm de [`dados.json`](dados.json):
+
+- **Contribuições.** `python3 coletar.py` baixa o calendário público de contribuições (que já inclui os repositórios privados) e atualiza o arquivo. Depois é só rodar `build.py`.
+- **Linguagens.** A linguagem principal de cada repositório próprio com código, sem forks. Como a maioria é privada, essa lista é atualizada à mão em `dados.json`.
+
+O `README.md` é gerado a partir de [`modelo_readme.md`](modelo_readme.md): o texto se edita lá, e os campos entre `{{chaves}}` são preenchidos com os números.
 
 ## Onde mexer
 
 | Para mudar | Arquivo |
 | --- | --- |
+| Texto do perfil | `modelo_readme.md` |
 | Nome, saudação e cargo do letreiro | `hero.py` |
 | Tecnologias das etiquetas | `stack.py` (lista `ROWS`) |
 | Títulos das seções | `labels.py` (dicionário `LABELS`) |
-| Cores | `stage.py` (dicionário `PAL`) |
-| Cenas dos cartões | `card_*.py` |
+| Cores de cada tema | `stage.py` (dicionário `THEMES`) |
+| Cartões de dados | `atividade.py`, `linguagens.py` |
+| Cenas do que eu faço | `card_*.py` |
 | Banner do projeto em destaque | `projeto_ssh_tunnel.py` |
+| Convite de contato | `contato.py` |
 | Tira de filme do rodapé | `rodape.py` |
 
-`cutlib.py` cuida da geometria e do relógio de poses; `stage.py`, do documento SVG, das peças paradas (`Still`) e das que se movem (`Clip`); `props.py` guarda as peças reutilizadas, como os balões e o robô.
+`cutlib.py` cuida da geometria e do relógio de poses; `stage.py`, dos temas, do documento SVG, das peças paradas (`Still`) e das que se movem (`Clip`); `props.py` guarda as peças reutilizadas, como os balões, o robô e as letras recortadas.
 
 ## Créditos
 

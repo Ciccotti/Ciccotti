@@ -12,7 +12,7 @@ def build(seed=31):
                desc="Stop motion em papel recortado: um robô olha para três ferramentas — um documento, um banco de dados "
                     "e uma conversa —, envia um pulso para cada uma e elas respondem com um selo de concluído.")
     rng = st.rng
-    sheet_open(st, W, H)
+    frame_open(st, W, H, outline=False)
     clip = Clip(st, C)
 
     BX, BY = 168, 168                       # the bot's head
@@ -22,18 +22,18 @@ def build(seed=31):
     # ---- fixed set: body, antenna stick, wires --------------------------------------
     still = Still(st, n=4, hold=2)
     body = cut(poly((BX - 70, 400), (BX - 52, 236), (BX + 52, 236), (BX + 70, 400)), eps=0.1, wobble=0.6, long_edge=50, rng=rng)
-    still.add(body, PAL["ink"], jit=0.2, shift=0.35, turn=0.08)
+    still.add(body, "struct", jit=0.2, shift=0.35, turn=0.08)
     neck = cut(rect(BX - 15, 200, 30, 44), eps=0.1)
-    still.add(neck, PAL["ink"], jit=0.15, shift=0.3, turn=0.05, shadow=False)
+    still.add(neck, "struct2", jit=0.15, shift=0.3, turn=0.05, shadow=False)
     stick = cut(rect(BX - 3.5, 84, 7, 44), eps=0.1)
-    still.add(stick, PAL["ink"], jit=0.15, shift=0.3, turn=0.1)
+    still.add(stick, "struct2", jit=0.15, shift=0.3, turn=0.1)
     wires = []
     for (tx, ty) in tiles:
         a = (BX + 84, BY + (ty - BY) * 0.28)
         b = (tx - TS / 2 - 6, ty)
         wires.append((a, b))
         w = cut(thick([a, ((a[0] + b[0]) / 2, a[1]), ((a[0] + b[0]) / 2, b[1]), b], 5), eps=0.1)
-        still.add(w, PAL["deep"], jit=0.15, shift=0.25, turn=0.03, shadow=False)
+        still.add(w, "struct2", jit=0.15, shift=0.25, turn=0.03, shadow=False)
     st.add(still.emit())
 
     # antenna lamp: gold, flashing white while the agent is calling a tool
@@ -96,5 +96,5 @@ def build(seed=31):
         hk[12 * i + 8] = (0, 0, 0)
     st.add(clip.actor(head, keys=hk, at=(BX, BY), extra=eyes))
 
-    sheet_close(st, W, H)
+    frame_close(st)
     return st.svg()

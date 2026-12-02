@@ -13,22 +13,22 @@ def build(seed=21):
                desc="Stop motion em papel recortado: num celular, uma conversa sobe a cada mensagem; "
                     "o cliente escreve e um robô responde na hora com um balão marcado como resolvido.")
     rng = st.rng
-    sheet_open(st, W, H)
+    frame_open(st, W, H, outline=False)
     clip = Clip(st, C)
 
     # ---- fixed set: the phone and the bot's stand -----------------------------------
     still = Still(st, n=4, hold=2)
     phone = cut(rrect(132, 22, 262, 420, 30, 6), eps=0.8, wobble=0.6, long_edge=60, rng=rng)
-    still.add(phone, PAL["ink"], jit=0.2, shift=0.35, turn=0.08)
+    still.add(phone, "struct", jit=0.2, shift=0.35, turn=0.08)
     pole = cut(rect(462, 205, 16, 260), eps=0.1, wobble=0.5, long_edge=50, rng=rng)
-    still.add(pole, PAL["ink"], jit=0.2, shift=0.3, turn=0.05)
+    still.add(pole, "struct2", jit=0.2, shift=0.3, turn=0.05)
     st.add(still.emit())
 
     # the screen (a window cut in the phone) — the feed is clipped to it
     scr = rrect(146, 38, 234, 420, 18, 5)
     st.defs.append('<clipPath id="scr"><path d="%s"/></clipPath>' % path_d(scr))
-    st.add('<path fill="%s" d="%s"/>' % (PAL["deep"], path_d(cut(scr, eps=0.6, rng=rng))))
-    st.add('<path fill="%s" d="%s"/>' % (PAL["ink"], path_d(rrect(232, 46, 62, 9, 4.5, 3))))  # speaker slot
+    st.add('<path fill="%s" d="%s"/>' % (PAL["screen"], path_d(cut(scr, eps=0.6, rng=rng))))
+    st.add('<path fill="%s" d="%s"/>' % (PAL["struct2"], path_d(rrect(232, 27, 62, 6, 3, 3))))  # speaker slot
     st.add('<g clip-path="url(#scr)">')
 
     YB = 338                      # baseline of the newest message
@@ -96,5 +96,5 @@ def build(seed=21):
     bk = {13: (0, 0, -12, .5, .5), 14: (-6, 4, 6, 1.15, 1.15), 15: (-12, 8, -4, 1, 1), 16: (-18, 12, 8, .7, .7)}
     st.add(clip.actor([(bolt(r, 0, 0, 0.8), "gold")], keys=bk, vis={0: False, 13: True, 17: False}, at=(408, 232), nudge=(0, 0, 0)))
 
-    sheet_close(st, W, H)
+    frame_close(st)
     return st.svg()

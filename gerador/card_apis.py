@@ -14,7 +14,7 @@ def build(seed=51):
                desc="Stop motion em papel recortado: de um banco de dados em três camadas saem pacotes por um cano "
                     "até um cartão com chaves de JSON, que acende uma linha a cada pacote recebido.")
     rng = st.rng
-    sheet_open(st, W, H)
+    frame_open(st, W, H, outline=False)
     clip = Clip(st, C)
 
     DBX, DBY = 126, 196
@@ -24,9 +24,9 @@ def build(seed=51):
     # ---- fixed: pipe and card ------------------------------------------------------
     still = Still(st, n=4, hold=2)
     pipe = cut(rect(DBX + 40, PY - 15, CX - 78 - DBX - 40, 30), eps=0.1, wobble=0.5, long_edge=50, rng=rng)
-    still.add(pipe, PAL["ink"], jit=0.2, shift=0.3, turn=0.04)
+    still.add(pipe, "struct", jit=0.2, shift=0.3, turn=0.04)
     card = cut(rrect(CX - 84, CY - 112, 168, 224, 14, 5), eps=0.7, wobble=0.6, long_edge=60, rng=rng)
-    still.add(card, PAL["paper"], jit=0.2, shift=0.35, turn=0.08)
+    still.add(card, "paper", jit=0.2, shift=0.35, turn=0.08)
     f = font(900, 80)
     for ch, x in (("{", CX - 60), ("}", CX + 60)):
         g = f.text(ch, 150, x, CY + 46, anchor="middle")
@@ -49,7 +49,7 @@ def build(seed=51):
     st.defs.append('<clipPath id="pipe"><path d="%s"/></clipPath>' % path_d(rect(x_in, PY - 15, x_out - x_in, 30)))
     packs = ""
     for k in range(-5, 5):
-        packs += '<path fill="%s" d="%s"/>' % (PAL["paper"], path_d(cut(rrect(x_in + k * PITCH, PY - 7, 16, 14, 3, 2), eps=0.3)))
+        packs += '<path fill="%s" d="%s"/>' % (PAL["eye"], path_d(cut(rrect(x_in + k * PITCH, PY - 7, 16, 14, 3, 2), eps=0.3)))
     ease = [0, .08, .34, .7, .95, 1.0]
     keys = {t: ((divmod(t, STEP)[0] + ease[t % STEP]) * PITCH, 0) for t in range(C)}
     st.add('<g clip-path="url(#pipe)">%s</g>' % clip.actor([], keys=keys, nudge=(0, 0, 0), extra=packs, shadow=False))
@@ -67,5 +67,5 @@ def build(seed=51):
             keys[(t0 + 2) % C] = (0, 0)
         st.add(clip.actor([(slab, "gold")], keys=keys, at=(DBX, DBY - 48 + k * 48), extra=pieces_svg([(led, "ink")], shadow=False), nudge=(0.4, 0.5, 3)))
 
-    sheet_close(st, W, H)
+    frame_close(st)
     return st.svg()

@@ -1,4 +1,4 @@
-"""rodape.svg — twelve poses of a bouncing ball on a strip of film: the whole trick, laid bare."""
+"""rodape — twelve poses of a bouncing ball on a strip of film: the whole trick, laid bare."""
 import random
 
 from props import *
@@ -26,25 +26,23 @@ def build(layout="wide", seed=91):
                desc="Uma tira de filme com doze quadros de uma bola quicando; no quadro em destaque, as doze poses "
                     "tocadas em sequência viram movimento. Legenda: animado quadro a quadro, 12 poses por segundo, só SVG e CSS.")
     rng = st.rng
-    sheet_open(st, W, H)
+    frame_open(st, W, H, outline=False)
     clip = Clip(st, C)
 
-    # the strip: frames -2..14 so the picture is whole for the entire travel
-    strip = '<path fill="%s" opacity="%s" d="%s"/>' % (PAL["ink"], SHADOW_OP, path_d(rect(-400, SY + 7, 3400, SH)))
-    strip += '<path fill="%s" d="%s"/>' % (PAL["ink"], path_d(rect(-400, SY, 3400, SH)))
-    holes, wins, balls = "", "", ""
+    # the strip is a stencil: sprocket holes and picture windows are cut out of it,
+    # so the page shows through; frames -3..27 keep it whole for the entire travel
+    film = path_d(rect(-400, SY, 3400, SH))
+    balls = ""
     for i in range(-3, 28):
         x = i * FW + (W / 2 - FW / 2) % FW
         for j in range(4):
             hx = x + 7 + j * 25
-            holes += path_d(rrect(hx, SY + 6, 12, 8, 2.5, 2)) + path_d(rrect(hx, SY + SH - 14, 12, 8, 2.5, 2))
+            film += path_d(rrect(hx, SY + 6, 12, 8, 2.5, 2)) + path_d(rrect(hx, SY + SH - 14, 12, 8, 2.5, 2))
         r = random.Random(rng.random())
-        wins += path_d(cut(rrect(x + 8, SY + 21, FW - 16, SH - 42, 6, 3), eps=0.5, rng=r))
+        film += path_d(cut(rrect(x + 8, SY + 21, FW - 16, SH - 42, 6, 3), eps=0.5, rng=r))
         y, sx, sy = ball_pose(i % 12)
-        b = cut(ellipse(x + FW / 2, y - 11 * sy, 11 * sx, 11 * sy, 30), eps=0.45, rng=r)
-        balls += path_d(b)
-    strip += '<path fill="%s" d="%s"/><path fill="%s" d="%s"/><path fill="%s" d="%s"/>' % (
-        PAL["paper"], holes, PAL["deep"], wins, PAL["gold"], balls)
+        balls += path_d(cut(ellipse(x + FW / 2, y - 11 * sy, 11 * sx, 11 * sy, 30), eps=0.45, rng=r))
+    strip = '<path fill="%s" fill-rule="evenodd" d="%s"/><path fill="%s" d="%s"/>' % (PAL["struct"], film, PAL["gold"], balls)
     keys = {2 * k: (-FW * k, 0) for k in range(12)}
     st.add(clip.actor([], keys=keys, nudge=(0.5, 0, 2), extra=strip, shadow=False))
 
@@ -54,18 +52,16 @@ def build(layout="wide", seed=91):
     L, T = 20, 6.5
     for (cx, cy, dx, dy) in ((gx + 2, SY + 14, 1, 1), (gx + FW - 2, SY + 14, -1, 1), (gx + 2, SY + SH - 14, 1, -1), (gx + FW - 2, SY + SH - 14, -1, -1)):
         corner = poly((cx, cy), (cx + dx * L, cy), (cx + dx * L, cy + dy * T), (cx + dx * T, cy + dy * T), (cx + dx * T, cy + dy * L), (cx, cy + dy * L))
-        still.add(cut(corner, eps=0.1), PAL["tomato"], jit=0.15, shift=0.3, turn=0.05, shadow=False)
+        still.add(cut(corner, eps=0.1), "tomato", jit=0.15, shift=0.3, turn=0.05, shadow=False)
+    st.add(still.emit())
+
     f = font(650, 100)
     if layout == "wide":
         lines = [("Animado quadro a quadro: 12 poses por segundo, só SVG e CSS.", 22.5, 170)]
     else:
         lines = [("Animado quadro a quadro:", 29, 174), ("12 poses por segundo, só SVG e CSS.", 29, 210)]
-    st.add(still.emit())
-    caption = ""
-    for cap, size, y in lines:
-        for g in f.text(cap, size, W / 2, y, anchor="middle", tracking=0.2):
-            caption += path_d(cut(g, eps=0.22))
-    st.add('<path fill="%s" d="%s"/>' % (PAL["paper"], caption))
+    caption = "".join(small_text(f, cap, size, W / 2, y, anchor="middle") for cap, size, y in lines)
+    st.add('<path fill="%s" d="%s"/>' % (PAL["muted"], caption))
 
-    sheet_close(st, W, H)
+    frame_close(st)
     return st.svg()
