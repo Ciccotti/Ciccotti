@@ -77,7 +77,7 @@ class Stage:
         meta = "<title id=\"t\">%s</title><desc id=\"d\">%s</desc>" % (self.title, self.desc)
         base = (
             "*{animation-timing-function:step-end!important}"
-            "@media (prefers-reduced-motion:reduce){*{animation:none!important}.q0{visibility:visible!important}}"
+            "@media (prefers-reduced-motion:reduce){*{animation:none!important}.q0,.rm{visibility:visible!important}}"
         )
         style = "<style>%s%s</style>" % (base, "".join(self.css))
         defs = "<defs>%s</defs>" % "".join(self.defs) if self.defs else ""
@@ -276,8 +276,9 @@ class Clip:
             rows[t] = _tf(x + j[0], y + j[1], r + j[2], sx, sy)
         return rows
 
-    def actor(self, pieces, keys=None, vis=None, at=(0, 0), nudge=(0.5, 0.7, 2), shadow=True, extra="", phase=None, shadow_off=None):
-        """pieces: [(shape, fill)] in local coords (origin = pivot). Returns svg."""
+    def actor(self, pieces, keys=None, vis=None, at=(0, 0), nudge=(0.5, 0.7, 2), shadow=True, extra="", phase=None, shadow_off=None, rest=False):
+        """pieces: [(shape, fill)] in local coords (origin = pivot). Returns svg.
+        rest=True keeps the actor in the still frame shown when motion is reduced."""
         st = self.st
         nm = self._name()
         rows = self.keys_css(keys, nudge, self.rng.randrange(2) if phase is None else phase)
@@ -300,12 +301,12 @@ class Clip:
             inner += '<path fill="%s" opacity="%s" d="%s"/>' % (PAL["ink"], SHADOW_OP, path_d(translate(allc, *so)))
         for shp, fill in pieces:
             inner += '<path fill="%s" d="%s"/>' % (PAL.get(fill, fill), path_d(shp))
-        g = '<g class="%s">%s%s</g>' % (nm, inner, extra)
+        g = '<g class="%s%s">%s%s</g>' % (nm, " rm" if rest else "", inner, extra)
         if at != (0, 0):
             g = '<g transform="translate(%s %s)">%s</g>' % (_n1(at[0]), _n1(at[1]), g)
         return g
 
-    def show(self, svg_inner, vis, cls=None):
+    def show(self, svg_inner, vis, cls=None, rest=False):
         """Wrap raw svg in a group that is only visible on some poses."""
         st = self.st
         nm = cls or self._name()
@@ -314,7 +315,7 @@ class Clip:
             vrows[0] = vrows[max(vrows)]
         st.steps(nm, self.C, vrows, prop="visibility")
         st.rule(".%s{%sanimation:%s %s infinite}" % (nm, "visibility:hidden;" if vrows[0] == "hidden" else "", nm, seconds(self.C)))
-        return '<g class="%s">%s</g>' % (nm, svg_inner)
+        return '<g class="%s%s">%s</g>' % (nm, " rm" if rest else "", svg_inner)
 
 
 def _pad(k):

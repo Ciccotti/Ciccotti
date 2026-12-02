@@ -71,7 +71,7 @@ def build(seed=31):
         badge = [(cut(circle(TS / 2 - 6, -TS / 2 + 6, 16, 26), eps=0.6, rng=badge_r), "paper"),
                  (check(badge_r, TS / 2 - 6.5, -TS / 2 + 6, 0.5, 9), "ink")]
         bk = dict(pop(t0 + 6, 1.2))
-        badge_svg = clip.actor(badge, keys=bk, vis={0: False, t0 + 6: True, 34: False}, shadow_off=(2.5, 3.5), nudge=(0.3, 2, 3))
+        badge_svg = clip.actor(badge, keys=bk, vis={0: False, t0 + 6: True, 34: False}, shadow_off=(2.5, 3.5), nudge=(0.3, 2, 3), rest=True)
         st.add(clip.actor([(tile, "gold")], keys=keys, at=(tx, ty), extra=pieces_svg(ic, shadow=False) + badge_svg))
         # the pulse running down the wire
         a, b = wires[i]

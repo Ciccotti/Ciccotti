@@ -76,7 +76,7 @@ def build(seed=61):
         seg = cut(rect(x1 - seg_w - 1.5, TY - 17, seg_w + 3, 34), eps=0.1, wobble=0.6, long_edge=30, rng=r)
         t_in = 1 + i
         t_out = 40 + (NSEG - 1 - i) // 2        # taken apart from the laptop side back
-        st.add(clip.show(pieces_svg([(seg, "ink")], shadow_off=(4, 6)), {0: False, t_in: True, t_out: False}))
+        st.add(clip.show(pieces_svg([(seg, "ink")], shadow_off=(4, 6)), {0: False, t_in: True, t_out: False}, rest=True))
 
     # packets (only once the tunnel is whole)
     st.defs.append('<clipPath id="tube"><path d="%s"/></clipPath>' % path_d(rect(X_A + 4, TY - 17, X_B - X_A - 8, 34)))
@@ -87,7 +87,7 @@ def build(seed=61):
     ease = [0, .08, .34, .7, .95, 1.0]
     keys = {t: (((t - 16) // STEP + ease[(t - 16) % STEP]) * PITCH if 16 <= t < 40 else 0, 0) for t in range(C)}
     flow = clip.actor([], keys=keys, nudge=(0, 0, 0), extra=packs, shadow=False)
-    st.add(clip.show('<g clip-path="url(#tube)">%s</g>' % flow, {0: False, 16: True, 40: False}))
+    st.add(clip.show('<g clip-path="url(#tube)">%s</g>' % flow, {0: False, 16: True, 40: False}, rest=True))
 
     # the lock that closes the connection
     r = random.Random(rng.random())
@@ -96,7 +96,7 @@ def build(seed=61):
     shackle = cut(ring(0, -7, 12.5, 7, 28), eps=0.4)
     shackle = [[(x, min(y, -5)) for (x, y) in c] for c in shackle]
     lock = clip.actor([(disc, "gold")], keys=dict(pop(15, 1.2)), vis={0: False, 15: True, 40: False}, at=(605, TY),
-                      extra=pieces_svg([(shackle, "ink"), (body, "ink")], shadow=False), nudge=(0.4, 2.5, 2), shadow_off=(4, 6))
+                      extra=pieces_svg([(shackle, "ink"), (body, "ink")], shadow=False), nudge=(0.4, 2.5, 2), shadow_off=(4, 6), rest=True)
     st.add(lock)
 
     sheet_close(st, W, H)

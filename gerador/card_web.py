@@ -51,7 +51,7 @@ def build(seed=41):
         keys = dict(pop(tin))
         if more:
             keys.update(more)
-        st.add(clip.actor(pieces[:1], keys=keys, vis={0: False, tin: True, tout: False}, at=at,
+        st.add(clip.actor(pieces[:1], keys=keys, vis={0: False, tin: True, tout: False}, at=at, rest=True,
                           extra=pieces_svg(pieces[1:], shadow=False), shadow_off=(3, 4), nudge=(0.35, 0.3, 2)))
 
     # click sparks
@@ -65,7 +65,7 @@ def build(seed=41):
     # published
     r = random.Random(rng.random())
     seal = [(cut(star(r, 0, 0, 34, 27, 10), eps=0.1), "tomato"), (check(r, 0, 1, 0.82, 11), "paper")]
-    st.add(clip.actor(seal, keys=dict(pop(23, 1.25)), vis={0: False, 23: True, 32: False}, at=(X0 + WW - 6, Y0 + 44), nudge=(0.4, 3, 2)))
+    st.add(clip.actor(seal, keys=dict(pop(23, 1.25)), vis={0: False, 23: True, 32: False}, at=(X0 + WW - 6, Y0 + 44), nudge=(0.4, 3, 2), rest=True))
 
     # the cursor
     r = random.Random(rng.random())
