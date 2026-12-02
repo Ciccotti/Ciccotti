@@ -12,12 +12,12 @@ Construo **automações de WhatsApp**, **agentes de IA** e **produtos web**, do 
     <td width="50%" valign="top">
       <img src="assets/card-automacao.svg" width="100%" alt="Animação em stop motion: num celular, uma conversa sobe a cada mensagem e um robô responde na hora.">
       <b>Automação de WhatsApp</b><br>
-      Bots e painéis de atendimento na API oficial da Meta, ligados ao sistema que o negócio já usa.
+      Bots e painéis de atendimento, inclusive na API oficial da Meta, ligados ao sistema que o negócio já usa.
     </td>
     <td width="50%" valign="top">
       <img src="assets/card-agentes.svg" width="100%" alt="Animação em stop motion: um robô aciona três ferramentas, uma de cada vez, e cada uma responde com um selo de concluído.">
       <b>Agentes de IA</b><br>
-      Assistentes com a API do Claude que consultam dados e usam ferramentas para resolver a tarefa, não só responder.
+      Assistentes com a API do Claude, integrados aos dados e aos sistemas do negócio.
     </td>
   </tr>
 </table>
@@ -66,8 +66,8 @@ A maior parte do que construo hoje está em repositórios privados.
 
 I'm a Brazilian full stack developer. I build **WhatsApp automations**, **AI agents** and **web products**, from the database to deployment, for startups and small businesses. I currently work at [Midas Aceleradora](https://aceleradoramidas.com.br), a startup accelerator, where I look after the app and the automations that serve its startups.
 
-- **WhatsApp automation**: bots and support dashboards on Meta's official API, wired into the systems a business already uses.
-- **AI agents**: assistants built on the Claude API that query data and use tools to get the task done, not just reply.
+- **WhatsApp automation**: bots and support dashboards, including on Meta's official API, wired into the systems a business already uses.
+- **AI agents**: assistants built on the Claude API, integrated with a business's data and systems.
 - **Web products**: dashboards, PWAs and sites in React and TypeScript, backed by Supabase and PostgreSQL.
 - **APIs and data**: Python APIs with FastAPI, public-data collection and scheduled jobs.
 
