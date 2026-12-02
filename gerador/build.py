@@ -8,6 +8,7 @@ Cada cartão sai em duas versões, uma para o tema escuro e outra para o tema cl
 GitHub (fundo transparente nas duas), e os mais largos ganham também um formato de celular.
 """
 import pathlib
+import re
 
 import atividade
 import card_agentes
@@ -50,15 +51,32 @@ CARTOES = [
 ]
 
 
+# Largura máxima, em pixels, com que o formato de celular é desenhado na página.
+LARGURA_CELULAR = 560
+
+
+def com_tamanho(svg, largura=None):
+    """Grava no SVG o tamanho em que ele deve aparecer (width e height).
+
+    O README não fixa a largura das imagens que têm formato de celular: quem decide é o
+    próprio arquivo. O formato largo ocupa a coluna inteira (o GitHub limita toda imagem
+    a 100% da coluna) e o de celular para em LARGURA_CELULAR, em vez de esticar até virar
+    um pôster numa janela de largura média."""
+    w, h = (int(v) for v in re.search(r'viewBox="0 0 (\d+) (\d+)"', svg).groups())
+    lw = largura or w
+    return svg.replace('viewBox="', 'width="%d" height="%d" viewBox="' % (lw, round(lw * h / w)), 1)
+
+
 def svgs():
     arquivos = {}
     for tema in ("escuro", "claro"):
         use_theme(tema)
         for nome, fn, kw in CARTOES:
-            arquivos["%s-%s.svg" % (nome, tema)] = fn(**kw)
+            largura = LARGURA_CELULAR if nome.endswith("-mobile") else None
+            arquivos["%s-%s.svg" % (nome, tema)] = com_tamanho(fn(**kw), largura)
     use_theme("escuro")
     for nome, texto in labels.LABELS.items():
-        arquivos[nome + ".svg"] = labels.build(texto)[0]
+        arquivos[nome + ".svg"] = com_tamanho(labels.build(texto)[0])
     return arquivos
 
 

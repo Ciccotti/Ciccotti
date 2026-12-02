@@ -1,9 +1,11 @@
-<picture>
-  <source media="(prefers-color-scheme: dark) and (max-width: 640px)" srcset="assets/hero-mobile-escuro.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-escuro.svg">
-  <source media="(max-width: 640px)" srcset="assets/hero-mobile-claro.svg">
-  <img src="assets/hero-claro.svg" width="100%" alt="Matheus Ciccotti, desenvolvedor full stack. Letreiro em papel recortado, animado em stop motion: o nome é montado letra a letra e, ao lado, um robô carimba como resolvidos os balões de mensagem que passam numa esteira.">
-</picture>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: light) and (min-width: 901px)" srcset="assets/hero-claro.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/hero-mobile-claro.svg">
+    <source media="(max-width: 900px)" srcset="assets/hero-mobile-escuro.svg">
+    <img src="assets/hero-escuro.svg" alt="Matheus Ciccotti, desenvolvedor full stack. Letreiro em papel recortado, animado em stop motion: o nome é montado letra a letra e, ao lado, um robô carimba como resolvidos os balões de mensagem que passam numa esteira.">
+  </picture>
+</p>
 
 **Sou desenvolvedor full stack e construo automações de WhatsApp, agentes de IA e produtos web**, do banco de dados ao deploy, para startups e pequenos negócios. Hoje trabalho na [Midas Aceleradora](https://aceleradoramidas.com.br), onde cuido do aplicativo e das automações que atendem as startups aceleradas. Estou aberto a novos projetos: o melhor caminho é o [LinkedIn](https://www.linkedin.com/in/matheusciccotti/).
 
@@ -19,19 +21,23 @@
   <a href="#in-english">English</a>
 </p>
 
-<picture>
-  <source media="(prefers-color-scheme: dark) and (max-width: 640px)" srcset="assets/atividade-mobile-escuro.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="assets/atividade-escuro.svg">
-  <source media="(max-width: 640px)" srcset="assets/atividade-mobile-claro.svg">
-  <img src="assets/atividade-claro.svg" width="100%" alt="Meu último ano no GitHub: 7.017 contribuições, 203 dias com atividade, maior sequência de 23 dias e 323 contribuições no melhor dia. Contribuições por mês, de dezembro de 2025 a novembro de 2026: 0, 7, 126, 1.099, 1.319, 569, 234, 1.198, 836, 548, 474 e 585.">
-</picture>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: light) and (min-width: 901px)" srcset="assets/atividade-claro.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/atividade-mobile-claro.svg">
+    <source media="(max-width: 900px)" srcset="assets/atividade-mobile-escuro.svg">
+    <img src="assets/atividade-escuro.svg" alt="Meu último ano no GitHub: 7.017 contribuições, 203 dias com atividade, maior sequência de 23 dias e 323 contribuições no melhor dia. Contribuições por mês, de dezembro de 2025 a novembro de 2026: 0, 7, 126, 1.099, 1.319, 569, 234, 1.198, 836, 548, 474 e 585.">
+  </picture>
+</p>
 
-<picture>
-  <source media="(prefers-color-scheme: dark) and (max-width: 640px)" srcset="assets/linguagens-mobile-escuro.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="assets/linguagens-escuro.svg">
-  <source media="(max-width: 640px)" srcset="assets/linguagens-mobile-claro.svg">
-  <img src="assets/linguagens-claro.svg" width="100%" alt="Meus repositórios, pela linguagem principal de cada um: TypeScript 9, Python 3, Java 3, PHP 2 e HTML 1. São 18 repositórios com código próprio; 16 dos 22 repositórios da conta são privados.">
-</picture>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: light) and (min-width: 901px)" srcset="assets/linguagens-claro.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/linguagens-mobile-claro.svg">
+    <source media="(max-width: 900px)" srcset="assets/linguagens-mobile-escuro.svg">
+    <img src="assets/linguagens-escuro.svg" alt="Meus repositórios, pela linguagem principal de cada um: TypeScript 9, Python 3, Java 3, PHP 2 e HTML 1. São 18 repositórios com código próprio; 16 dos 22 repositórios da conta são privados.">
+  </picture>
+</p>
 
 <a id="o-que-eu-faco"></a>
 <h3><img src="assets/label-o-que-eu-faco.svg" height="46" alt="O que eu faço"></h3>
@@ -80,22 +86,26 @@
 <a id="stack"></a>
 <h3><img src="assets/label-stack.svg" height="46" alt="Com o que eu trabalho"></h3>
 
-<picture>
-  <source media="(prefers-color-scheme: dark) and (max-width: 640px)" srcset="assets/stack-mobile-escuro.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="assets/stack-escuro.svg">
-  <source media="(max-width: 640px)" srcset="assets/stack-mobile-claro.svg">
-  <img src="assets/stack-claro.svg" width="100%" alt="Front-end: TypeScript, React, TanStack, Tailwind CSS e Vite. Back-end: Python, FastAPI, PostgreSQL, Supabase e Drizzle ORM. IA e automação: Claude API, WhatsApp Cloud API e web scraping. Infra e testes: Coolify, Google Cloud, Linux, Nginx, Playwright e Vitest. Também uso: PHP, Laravel, Java e MySQL.">
-</picture>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: light) and (min-width: 901px)" srcset="assets/stack-claro.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/stack-mobile-claro.svg">
+    <source media="(max-width: 900px)" srcset="assets/stack-mobile-escuro.svg">
+    <img src="assets/stack-escuro.svg" alt="Front-end: TypeScript, React, TanStack, Tailwind CSS e Vite. Back-end: Python, FastAPI, PostgreSQL, Supabase e Drizzle ORM. IA e automação: Claude API, WhatsApp Cloud API e web scraping. Infra e testes: Coolify, Google Cloud, Linux, Nginx, Playwright e Vitest. Também uso: PHP, Laravel, Java e MySQL.">
+  </picture>
+</p>
 
 <a id="projeto"></a>
 <h3><img src="assets/label-projeto.svg" height="46" alt="Projeto em destaque"></h3>
 
-<a href="https://github.com/Ciccotti/ssh-tunnel">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/projeto-ssh-tunnel-escuro.svg">
-    <img src="assets/projeto-ssh-tunnel-claro.svg" width="100%" alt="Animação em stop motion: um túnel sai de um servidor numa rede privada, atravessa o firewall até um notebook, é trancado com um cadeado e deixa os pacotes passarem.">
-  </picture>
-</a>
+<p align="center">
+  <a href="https://github.com/Ciccotti/ssh-tunnel">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="assets/projeto-ssh-tunnel-escuro.svg">
+      <img src="assets/projeto-ssh-tunnel-claro.svg" width="100%" alt="Animação em stop motion: um túnel sai de um servidor numa rede privada, atravessa o firewall até um notebook, é trancado com um cadeado e deixa os pacotes passarem.">
+    </picture>
+  </a>
+</p>
 
 **[ssh-tunnel](https://github.com/Ciccotti/ssh-tunnel)** é o meu TCC na Universidade Federal de Uberlândia: um painel web que abre, sob demanda, túneis SSH reversos até máquinas Windows e Linux que estão atrás de firewall. Laravel no servidor, um cliente em Python em cada máquina, uma regra de firewall por túnel e instalação automatizada, testada em CI.
 
@@ -168,20 +178,24 @@ The animations on this page are stop motion drawn in plain SVG and CSS: 12 poses
 <a id="contato"></a>
 <h3><img src="assets/label-contato.svg" height="46" alt="Vamos conversar"></h3>
 
-<a href="https://www.linkedin.com/in/matheusciccotti/">
-  <picture>
-    <source media="(prefers-color-scheme: dark) and (max-width: 640px)" srcset="assets/contato-mobile-escuro.svg">
-    <source media="(prefers-color-scheme: dark)" srcset="assets/contato-escuro.svg">
-    <source media="(max-width: 640px)" srcset="assets/contato-mobile-claro.svg">
-    <img src="assets/contato-claro.svg" width="100%" alt="Aberto a novos projetos: automações de WhatsApp, agentes de IA, produtos web e APIs. Fale comigo no LinkedIn.">
-  </picture>
-</a>
+<p align="center">
+  <a href="https://www.linkedin.com/in/matheusciccotti/">
+    <picture>
+      <source media="(prefers-color-scheme: light) and (min-width: 901px)" srcset="assets/contato-claro.svg">
+      <source media="(prefers-color-scheme: light)" srcset="assets/contato-mobile-claro.svg">
+      <source media="(max-width: 900px)" srcset="assets/contato-mobile-escuro.svg">
+      <img src="assets/contato-escuro.svg" alt="Aberto a novos projetos: automações de WhatsApp, agentes de IA, produtos web e APIs. Fale comigo no LinkedIn.">
+    </picture>
+  </a>
+</p>
 
-<picture>
-  <source media="(prefers-color-scheme: dark) and (max-width: 640px)" srcset="assets/rodape-mobile-escuro.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="assets/rodape-escuro.svg">
-  <source media="(max-width: 640px)" srcset="assets/rodape-mobile-claro.svg">
-  <img src="assets/rodape-claro.svg" width="100%" alt="Uma tira de filme com doze quadros de uma bola quicando. Legenda: animado quadro a quadro, 12 poses por segundo, só SVG e CSS.">
-</picture>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: light) and (min-width: 901px)" srcset="assets/rodape-claro.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/rodape-mobile-claro.svg">
+    <source media="(max-width: 900px)" srcset="assets/rodape-mobile-escuro.svg">
+    <img src="assets/rodape-escuro.svg" alt="Uma tira de filme com doze quadros de uma bola quicando. Legenda: animado quadro a quadro, 12 poses por segundo, só SVG e CSS.">
+  </picture>
+</p>
 
 <p align="center"><sub>Matheus Ciccotti · desenvolvedor full stack · <a href="https://www.linkedin.com/in/matheusciccotti/">LinkedIn</a> · números de 3 de dezembro de 2026 · <a href="gerador">gerador das animações</a></sub></p>
