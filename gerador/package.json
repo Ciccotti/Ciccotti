@@ -1,0 +1,8 @@
+{
+  "name": "perfil-gerador",
+  "private": true,
+  "description": "Fonte usada pelo gerador dos SVGs do perfil (apenas para extrair os contornos das letras).",
+  "dependencies": {
+    "@fontsource-variable/archivo": "^5.2.0"
+  }
+}
