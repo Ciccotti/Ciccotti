@@ -194,7 +194,7 @@ The animations on this page are stop motion drawn in plain SVG and CSS: 12 poses
     <source media="(prefers-color-scheme: light) and (min-width: 901px)" srcset="assets/rodape-claro.svg">
     <source media="(prefers-color-scheme: light)" srcset="assets/rodape-mobile-claro.svg">
     <source media="(max-width: 900px)" srcset="assets/rodape-mobile-escuro.svg">
-    <img src="assets/rodape-escuro.svg" alt="Uma tira de filme com doze quadros de uma bola quicando. Legenda: animado quadro a quadro, 12 poses por segundo, só SVG e CSS.">
+    <img src="assets/rodape-escuro.svg" alt="Uma tira de filme com doze quadros de uma bola quicando.">
   </picture>
 </p>
 

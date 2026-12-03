@@ -21,10 +21,10 @@ def ball_pose(k):
 
 
 def build(layout="wide", seed=91):
-    W, H = (1200, 196) if layout == "wide" else (720, 232)
-    st = Stage(W, H, seed, title="Feito quadro a quadro",
+    W, H = (1200, SY + SH + SY) if layout == "wide" else (720, SY + SH + SY)
+    st = Stage(W, H, seed, title="Tira de filme",
                desc="Uma tira de filme com doze quadros de uma bola quicando; no quadro em destaque, as doze poses "
-                    "tocadas em sequência viram movimento. Legenda: animado quadro a quadro, 12 poses por segundo, só SVG e CSS.")
+                    "tocadas em sequência viram movimento.")
     rng = st.rng
     frame_open(st, W, H, outline=False)
     clip = Clip(st, C)
@@ -54,14 +54,6 @@ def build(layout="wide", seed=91):
         corner = poly((cx, cy), (cx + dx * L, cy), (cx + dx * L, cy + dy * T), (cx + dx * T, cy + dy * T), (cx + dx * T, cy + dy * L), (cx, cy + dy * L))
         still.add(cut(corner, eps=0.1), "tomato", jit=0.15, shift=0.3, turn=0.05, shadow=False)
     st.add(still.emit())
-
-    f = font(650, 100)
-    if layout == "wide":
-        lines = [("Animado quadro a quadro: 12 poses por segundo, só SVG e CSS.", 22.5, 170)]
-    else:
-        lines = [("Animado quadro a quadro:", 29, 174), ("12 poses por segundo, só SVG e CSS.", 29, 210)]
-    caption = "".join(small_text(f, cap, size, W / 2, y, anchor="middle") for cap, size, y in lines)
-    st.add('<path fill="%s" d="%s"/>' % (PAL["muted"], caption))
 
     frame_close(st)
     return st.svg()
